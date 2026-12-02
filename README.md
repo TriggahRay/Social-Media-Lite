@@ -429,21 +429,6 @@ py -m pytest --cov=. --cov-report=term-missing   # with coverage (pip install py
 > Accepted for oral presentation at **PACC2026 / IMITEC2026**, 26–27 November 2026, Muldersdrift, South Africa. Proceedings are to be submitted to IEEE Xplore.
 
 **Authors:** Olipelwe Daniel Msuthwana · Tumello Phage · Nelisiwe Gwinya · Kananelo Thuto Mokoena · Khulumani Sibanda · Ntima Mabanza
-
-<details>
-<summary><b>📋 Cite this work</b></summary>
-
-<br>
-
-```
-O. D. Msuthwana, T. Phage, N. Gwinya, K. T. Mokoena, K. Sibanda, and N. Mabanza,
-"TheeSocial: Design and Evaluation of a Secure Full-Stack Social Media Web
-Application Using Django and Hybrid Client-Server Scripting," accepted for
-presentation at PACC2026/IMITEC2026, Muldersdrift, South Africa, Nov. 2026.
-```
-
-</details>
-
 ---
 
 <a id="team"></a>
