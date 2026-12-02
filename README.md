@@ -1,250 +1,210 @@
 <div align="center">
 
-# ⚡ Thee Social
+<img src="docs/banner.svg" alt="Thee Social - a full-stack social media platform" width="100%">
 
-### A Full-Stack Social Media Web Application
+<br>
 
-[![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=flat&logo=python&logoColor=white)](https://python.org)
-[![Django](https://img.shields.io/badge/Django-4.2-092E20?style=flat&logo=django&logoColor=white)](https://djangoproject.com)
-[![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952B3?style=flat&logo=bootstrap&logoColor=white)](https://getbootstrap.com)
-[![SQLite](https://img.shields.io/badge/SQLite-3-003B57?style=flat&logo=sqlite&logoColor=white)](https://sqlite.org)
-[![Pytest](https://img.shields.io/badge/Pytest-34%20Tests-0A9EDC?style=flat&logo=pytest&logoColor=white)](https://pytest.org)
-[![License](https://img.shields.io/badge/License-MIT-green?style=flat)](LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
+[![Django](https://img.shields.io/badge/Django-4.2-092E20?style=for-the-badge&logo=django&logoColor=white)](https://djangoproject.com)
+[![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/docs/Web/JavaScript)
+[![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)](https://getbootstrap.com)
+[![SQLite](https://img.shields.io/badge/SQLite-local-003B57?style=for-the-badge&logo=sqlite&logoColor=white)](https://sqlite.org)
+[![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?style=for-the-badge&logo=mysql&logoColor=white)](https://mysql.com)
 
-**Thee Social** is a feature-complete social media platform built with Django, demonstrating the practical integration of client-side and server-side scripting, secure session management, AJAX-driven interactions, and real-time notifications.
+[![Pytest-Django](https://img.shields.io/badge/tested%20with-pytest--django-0A9EDC?style=flat-square&logo=pytest&logoColor=white)](https://pytest-django.readthedocs.io/)
+[![Paper](https://img.shields.io/badge/paper-PACC2026%20%2F%20IMITEC2026-B31B1B?style=flat-square)](#paper)
+[![Live](https://img.shields.io/badge/demo-live%20on%20PythonAnywhere-2ea44f?style=flat-square)](https://thesocial.pythonanywhere.com)
+[![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
-[Live Demo](#) · [Report Bug](../../issues) · [Request Feature](../../issues)
-
----
-
-![Thee Social Preview](docs/preview.png)
+**[🚀 Live Demo](https://thesocial.pythonanywhere.com)** &nbsp;•&nbsp; **[✨ Features](#features)** &nbsp;•&nbsp; **[🏗️ Architecture](#architecture)** &nbsp;•&nbsp; **[⚙️ Quick Start](#quick-start)** &nbsp;•&nbsp; **[🛡️ Security](#security)** &nbsp;•&nbsp; **[📄 Paper](#paper)**
 
 </div>
 
----
+<br>
 
-## 📋 Table of Contents
-
-- [About The Project](#about-the-project)
-- [Features](#features)
-- [Tech Stack](#tech-stack)
-- [Getting Started](#getting-started)
-  - [Prerequisites](#prerequisites)
-  - [Installation](#installation)
-  - [Running the App](#running-the-app)
-- [Project Structure](#project-structure)
-- [Database Schema](#database-schema)
-- [Security](#security)
-- [Testing](#testing)
-- [Team](#team)
-- [Acknowledgements](#acknowledgements)
+> 🏆 **Paper accepted.** *TheeSocial: Design and Evaluation of a Secure Full-Stack Social Media Web Application Using Django and Hybrid Client-Server Scripting* will be presented at **PACC2026 / IMITEC2026** (26–27 November 2026). [Jump to the paper ↓](#paper)
 
 ---
 
-## 🌐 About The Project
+<a id="at-a-glance"></a>
+## 🔭 At a Glance
 
-Thee Social is a full-stack social media web application developed as a capstone project for the **Advanced Software Development V (SOD517C)** module at the **Central University of Technology, Free State**. The project was built to demonstrate mastery of full-stack web development concepts including the **Model-View-Template (MVT)** architectural pattern, AJAX-driven dynamic content, dual-layer data validation, session management, and database query optimisation.
+<div align="center">
+
+| 🗄️ **9** | 🎯 **16** | 👥 **3** | 🧪 **138** | ⚡ **−85.4%** | 🔁 **31 → 3** |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| tables in 3NF | use cases | user roles | attack vectors tested¹ | news-feed latency | queries per feed load |
+
+</div>
+
+<sub>¹ None succeeded within the tested scope. See [Evaluation](#evaluation).</sub>
 
 ---
 
+<a id="about"></a>
+## 🌐 About
+
+**Thee Social** is a full-stack social media web application built as a capstone project for **Advanced Software Development V (SOD517C)** at the **Central University of Technology, Free State**. It brings together the ideas that usually get taught separately:
+
+- 🧱 **Model-View-Template (MVT)** structure, split into four Django apps
+- 🛡️ **Dual-layer validation**: client-side regex for instant feedback, plus independent server-side Django form validation
+- ⚡ **AJAX everywhere it matters**: likes, comments, follows, search and messaging update the page without a reload
+- 🔐 **Session management** with a 30-minute inactivity timeout
+- 🚄 **Query optimisation** that took the news feed from 31 queries to 3
+
+It was later extended into an engineering case study of the platform's security and performance, reported in the [research paper](#paper).
+
+---
+
+<a id="live-demo"></a>
+## 🚀 Live Demo
+
+> **https://thesocial.pythonanywhere.com**
+
+Register a new account and explore. Please don't upload sensitive personal information to the demo.
+
+<!--
+<a id="screenshots"></a>
+## 📸 Screenshots
+Add screenshots to docs/screenshots/ and uncomment this block:
+
+<div align="center">
+<img src="docs/screenshots/feed.png" width="32%" alt="News feed">
+<img src="docs/screenshots/profile.png" width="32%" alt="Profile">
+<img src="docs/screenshots/chat.png" width="32%" alt="Direct messages">
+</div>
+-->
+
+---
+
+<a id="features"></a>
 ## ✨ Features
 
-### 👤 Authentication & Profiles
-- User registration with dual-layer validation (client-side regex + server-side Django forms)
-- Secure login and logout with session management (30-minute inactivity timeout)
-- Profile pages with bio, avatar upload, follower/following counts, and post grid
-- Role-based access control (User / Admin)
+<table>
+<tr>
+<td width="33%" valign="top">
+
+### 👤 Accounts
+- Registration with dual-layer validation
+- Secure login and logout
+- Profiles with bio, avatar, follower counts and post grid
+- Role-based access (User / Admin)
+
+</td>
+<td width="33%" valign="top">
 
 ### 📝 Posts
-- Create text posts and image posts with visibility control (Public / Followers / Private)
-- Hashtag tagging with clickable tags
-- Edit and delete own posts
-- Paginated news feed showing posts from followed users
+- Text and image posts
+- Visibility: Public / Followers / Private
+- Clickable hashtags
+- Edit and delete your own posts
+- Paginated news feed
 
-### ❤️ Social Interactions (All AJAX -no page reloads)
-- Like and unlike posts with instant count update
-- Comment on posts with real-time rendering
-- Follow and unfollow users with instant button toggle
-- Suggested users sidebar on the news feed
+</td>
+<td width="33%" valign="top">
+
+### ❤️ Social (all AJAX)
+- Like and unlike with instant counts
+- Real-time comment rendering
+- One-click follow and unfollow
+- Suggested-users sidebar
+
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
 
 ### 🔔 Notifications
-- Auto-created notifications for likes, comments, and follows via Django Signals
-- Unread badge count polled every 30 seconds via AJAX
-- Notifications marked as read on visit
+- Auto-created for likes, comments and follows via **Django Signals**
+- Unread badge refreshed every 30 s
+- Marked as read on visit
 
-### 💬 Direct Messaging
-- Full inbox with conversation list and latest message preview
-- Real-time chat interface with AJAX message sending
-- Messages marked as read when conversation is opened
+</td>
+<td width="33%" valign="top">
 
-### 🔍 Live Search
-- AJAX-powered live search dropdown in the navbar
-- Searches users by username and bio, posts by content and hashtags
-- Results appear after 2 characters — no page reload
+### 💬 Messaging
+- Inbox with latest-message preview
+- Chat interface with AJAX sending
+- Read receipts when a conversation is opened
 
-### 🛡️ Admin Panel
-- Full Django admin panel at `/admin/`
-- Manage users, moderate posts, view activity logs, manage tags
+</td>
+<td width="33%" valign="top">
 
----
+### 🔍 Search and Admin
+- Live search dropdown after 2 characters
+- Finds users (name, bio) and posts (content, hashtags)
+- Django admin: moderate posts, manage users and tags
 
-## 🛠️ Tech Stack
-
-| Layer | Technology | Purpose |
-|---|---|---|
-| Frontend | HTML5, CSS3, JavaScript (ES6+) | Structure, styling, interactivity |
-| UI Framework | Bootstrap 5 | Responsive dark-themed design |
-| Dynamic Content | AJAX Fetch API | Likes, comments, follows, search |
-| Backend | Python 3.11 + Django 4.2 | MVT architecture, routing, business logic |
-| Database | SQLite | Persistent relational data storage |
-| ORM | Django ORM | Parameterised query generation |
-| Authentication | Django Auth + PBKDF2-SHA256 | Sessions, password hashing |
-| Validation | Django Forms + Regex | CSRF protection, input sanitisation |
-| Image Handling | Pillow | Profile pictures, post image processing |
-| Notifications | Django Signals | Auto-trigger on social events |
-| Testing | Pytest-Django | 34 automated tests |
-| Version Control | Git + GitHub | Source control, collaboration |
+</td>
+</tr>
+</table>
 
 ---
 
-## 🚀 Getting Started
+<a id="architecture"></a>
+## 🏗️ Architecture
 
-### Prerequisites
+A three-tier design: every request passes through Django's security middleware before reaching the app code, and all database access goes through the ORM.
 
-Make sure you have the following installed:
-
-- [Python 3.11+](https://python.org/downloads/)
-- [Git](https://git-scm.com/)
-- [VS Code](https://code.visualstudio.com/) (recommended)
-
-### Installation
-
-**1. Clone the repository**
-```bash
-git clone https://github.com/yourusername/thee-social.git
-cd thee-social
+```mermaid
+flowchart TB
+    subgraph Client["🌐 Browser"]
+        UI["Django templates · HTML5 · Bootstrap 5"]
+        JS["JavaScript Fetch (AJAX) · client-side regex validation"]
+    end
+    subgraph App["🐍 Django application (MVT)"]
+        MW["Middleware: Security · Session · CSRF · Auth / RBAC"]
+        APPS["accounts · posts · social · messaging"]
+        VAL["Views + Forms.clean(): server-side validation"]
+        SIG["Signals create notifications"]
+    end
+    subgraph Data["🗄️ Data tier"]
+        ORM["Django ORM (parameterised queries)"]
+        DB[("SQLite or MySQL · 9 tables · 3NF")]
+    end
+    UI -- HTTPS --> MW
+    JS -- "JSON + CSRF token" --> MW
+    MW --> APPS --> VAL --> ORM --> DB
+    APPS -.-> SIG -.-> ORM
 ```
 
-**2. Create and activate a virtual environment**
-```bash
-# Windows
-python -m venv venv
-venv\Scripts\activate
+### What happens when you click ❤️
 
-# macOS / Linux
-python -m venv venv
-source venv/bin/activate
+```mermaid
+sequenceDiagram
+    actor U as User
+    participant B as Browser (Fetch)
+    participant D as Django view
+    participant O as ORM / DB
+    U->>B: Click the heart
+    B->>D: POST /like/:id/ with X-CSRFToken header
+    D->>D: CSRF and login checks
+    D->>O: get_or_create Like, or delete it
+    O-->>D: Like state
+    D-->>B: JSON with liked and likes_count
+    B-->>U: Count and icon update, no page reload
+    Note over D,O: A signal creates a Notification for the post owner
 ```
 
-**3. Install dependencies**
-```bash
-pip install -r requirements.txt
-```
+<details>
+<summary><b>🗃️ Database schema (9 tables, 3NF)</b></summary>
 
-**4. Apply database migrations**
-```bash
-python manage.py makemigrations
-python manage.py migrate
-```
+<br>
 
-**5. Create a superuser (for the admin panel)**
-```bash
-python manage.py createsuperuser
-```
-
-**6. Create the media folder**
-```bash
-mkdir media
-mkdir media/profile_pics
-```
-
-### Running the App
-
-```bash
-python manage.py runserver
-```
-
-Then open your browser and visit:
-
-| URL | Page |
-|---|---|
-| `http://127.0.0.1:8000/register/` | Register a new account |
-| `http://127.0.0.1:8000/login/` | Login |
-| `http://127.0.0.1:8000/` | News feed |
-| `http://127.0.0.1:8000/admin/` | Admin panel |
-
----
-
-## 📁 Project Structure
-
-```
-thee-social/
-│
-├── socialmedia/              # Project settings and root URL config
-│   ├── settings.py
-│   ├── urls.py
-│   └── wsgi.py
-│
-├── accounts/                 # User auth, profiles, registration
-│   ├── models.py             # Custom User model
-│   ├── views.py              # Register, login, logout, profile
-│   ├── forms.py              # RegisterForm, LoginForm, ProfileEditForm
-│   ├── urls.py
-│   └── tests.py              # 8 unit tests
-│
-├── posts/                    # Post creation, feed, detail
-│   ├── models.py             # Post, Tag, PostTag
-│   ├── views.py              # Feed, create, edit, delete
-│   ├── forms.py              # PostForm
-│   ├── urls.py
-│   └── tests.py              # 8 unit tests
-│
-├── social/                   # Likes, comments, follows, notifications
-│   ├── models.py             # Like, Comment, Follow, Notification
-│   ├── views.py              # AJAX like, comment, follow, notifications
-│   ├── signals.py            # Auto-create notifications on social events
-│   ├── urls.py
-│   └── tests.py              # 10 unit tests
-│
-├── messaging/                # Direct messages, inbox, search
-│   ├── models.py             # Message
-│   ├── views.py              # Inbox, conversation, send, search
-│   ├── urls.py
-│   └── tests.py              # 8 unit tests
-│
-├── templates/                # All HTML templates
-│   ├── base.html             # Base layout with navbar
-│   ├── accounts/
-│   ├── posts/
-│   ├── social/
-│   └── messaging/
-│
-├── static/
-│   └── css/
-│       └── style.css         # Dark theme stylesheet
-│
-├── media/                    # User uploaded files (gitignored)
-│   └── profile_pics/
-│
-├── conftest.py               # Pytest fixtures
-├── pytest.ini                # Pytest configuration
-├── manage.py
-└── requirements.txt
-```
-
----
-
-## 🗃️ Database Schema
-
-The application uses **9 tables normalised to Third Normal Form (3NF)**:
-
-```
-User ──────┬──── Post ────┬──── Comment
-           │              ├──── Like
-           │              ├──── PostTag ──── Tag
-           │              └──── Notification
-           ├──── Follow
-           └──── Message
+```mermaid
+erDiagram
+    USER ||--o{ POST : writes
+    USER ||--o{ COMMENT : writes
+    USER ||--o{ LIKE : gives
+    USER ||--o{ FOLLOW : follower
+    USER ||--o{ FOLLOW : following
+    USER ||--o{ NOTIFICATION : receives
+    USER ||--o{ MESSAGE : sends
+    USER ||--o{ MESSAGE : receives
+    POST ||--o{ COMMENT : has
+    POST ||--o{ LIKE : receives
+    POST ||--o{ POSTTAG : tagged
+    TAG ||--o{ POSTTAG : used_in
 ```
 
 | Table | Purpose |
@@ -259,77 +219,252 @@ User ──────┬──── Post ────┬──── Comment
 | `Tag` | Unique hashtag definitions |
 | `PostTag` | Many-to-many post–tag junction table |
 
+</details>
+
 ---
 
-## 🔒 Security
+<a id="tech-stack"></a>
+## 🛠️ Tech Stack
+
+| Layer | Technology | Purpose |
+|---|---|---|
+| **Frontend** | HTML5, CSS3, JavaScript (ES6+) | Structure, styling, interactivity |
+| **UI** | Bootstrap 5.3 | Responsive dark-themed design |
+| **Dynamic content** | AJAX Fetch API | Likes, comments, follows, search |
+| **Backend** | Python 3.11+ · Django 4.2 | MVT architecture, routing, business logic |
+| **Database** | SQLite (local default) · MySQL 8.0 (evaluated deployment) | Relational storage |
+| **ORM** | Django ORM | Parameterised query generation |
+| **Auth** | Django Auth + PBKDF2-SHA256 | Sessions, password hashing |
+| **Validation** | Django Forms + regex | CSRF protection, input sanitisation |
+| **Images** | Pillow | Avatars and post images |
+| **Notifications** | Django Signals | Auto-trigger on social events |
+| **Testing** | Pytest-Django | Unit and integration tests |
+| **Hosting** | PythonAnywhere | Live demo |
+| **Collaboration** | Git + GitHub | Source control, pull-request reviews |
+
+🔬 **Evaluation tooling** (used for the study in the paper): OWASP ZAP · SonarQube · OWASP Dependency-Check · Locust · Apache JMeter
+
+---
+
+<a id="quick-start"></a>
+## ⚙️ Quick Start
+
+```bash
+# 1. Clone
+git clone https://github.com/TriggahRay/Social-Media-Lite.git
+cd Social-Media-Lite
+
+# 2. Virtual environment
+python -m venv venv
+venv\Scripts\activate            # macOS / Linux: source venv/bin/activate
+
+# 3. Install and set up
+pip install -r requirements.txt
+python manage.py makemigrations
+python manage.py migrate
+python manage.py createsuperuser
+
+# 4. Folder for uploaded avatars
+python -c "import os; os.makedirs('media/profile_pics', exist_ok=True)"
+
+# 5. Run
+python manage.py runserver
+```
+
+Then open:
+
+| URL | Page |
+|---|---|
+| `http://127.0.0.1:8000/register/` | Create an account |
+| `http://127.0.0.1:8000/login/` | Log in |
+| `http://127.0.0.1:8000/` | News feed |
+| `http://127.0.0.1:8000/admin/` | Admin panel |
+
+> [!TIP]
+> **Prerequisites:** [Python 3.11+](https://python.org/downloads/) and [Git](https://git-scm.com/). [VS Code](https://code.visualstudio.com/) is recommended.
+
+<details>
+<summary><b>📁 Project structure</b></summary>
+
+<br>
+
+```
+Social-Media-Lite/
+│
+├── socialmedia/              # Project settings and root URL config
+│   ├── settings.py
+│   ├── urls.py
+│   └── wsgi.py
+│
+├── accounts/                 # User auth, profiles, registration
+│   ├── models.py             # Custom User model
+│   ├── views.py              # Register, login, logout, profile
+│   ├── forms.py              # RegisterForm, LoginForm, ProfileEditForm
+│   ├── urls.py
+│   └── tests.py
+│
+├── posts/                    # Post creation, feed, detail
+│   ├── models.py             # Post, Tag, PostTag
+│   ├── views.py              # Feed, create, edit, delete
+│   ├── forms.py              # PostForm
+│   ├── urls.py
+│   └── tests.py
+│
+├── social/                   # Likes, comments, follows, notifications
+│   ├── models.py             # Like, Comment, Follow, Notification
+│   ├── views.py              # AJAX like, comment, follow, notifications
+│   ├── signals.py            # Auto-create notifications on social events
+│   ├── urls.py
+│   └── tests.py
+│
+├── messaging/                # Direct messages, inbox, search
+│   ├── models.py             # Message
+│   ├── views.py              # Inbox, conversation, send, search
+│   ├── urls.py
+│   └── tests.py
+│
+├── templates/                # base.html plus one folder per app
+├── static/css/style.css      # Dark theme stylesheet
+├── media/                    # User uploads (gitignored)
+├── docs/                     # README assets
+├── conftest.py               # Pytest fixtures
+├── pytest.ini                # Pytest configuration
+├── manage.py
+└── requirements.txt
+```
+
+</details>
+
+---
+
+<a id="security"></a>
+## 🛡️ Security
+
+> [!NOTE]
+> Security was designed in layers: client-side checks for fast feedback, server-side checks for the actual guarantee, and the ORM as a final backstop.
+
+### 🔒 Application-level controls (in this repository)
 
 | Threat | Mitigation |
 |---|---|
-| SQL Injection | Django ORM parameterised queries - no raw SQL |
-| Cross-Site Scripting (XSS) | Django auto-escapes all template variables |
-| Cross-Site Request Forgery | CSRF middleware - token required on all POST requests |
-| Authentication Bypass | `@login_required` on all protected views |
-| Weak Passwords | PBKDF2-SHA256 hashing + strength validation |
-| Malicious File Uploads | Pillow MIME type validation server-side |
-| Session Hijacking | HttpOnly + Secure cookie flags, 30-min timeout |
+| 💉 SQL injection | Django ORM parameterised queries, no raw SQL |
+| 📜 Cross-site scripting | Template auto-escaping; input validated on client and server |
+| 🎭 CSRF | CSRF middleware; token sent in the header of every AJAX POST |
+| 🚪 Authentication bypass | `@login_required` on protected views |
+| 🔑 Insecure direct object references | Ownership checks on edit and delete (`get_object_or_404(..., user=request.user)`) |
+| 🔐 Weak passwords | PBKDF2-SHA256 hashing + strength validation |
+| 📎 Malicious uploads | Server-side image validation with Pillow |
+| 🍪 Session hijacking | HttpOnly session cookies, 30-minute idle timeout, Secure flag in production settings |
+
+<details>
+<summary><b>🌍 Deployment-level controls (evaluation environment described in the paper)</b></summary>
+
+<br>
+
+These are configured at the reverse proxy and server, **not** in the application code:
+
+| Control | Configuration |
+|---|---|
+| HTTPS | TLS 1.3 terminated at Nginx; HTTP redirected to HTTPS; HSTS with a one-year max-age |
+| Content Security Policy | Restrictive CSP response header |
+| Rate limiting | Nginx `limit_req` on authentication endpoints (5 requests per minute per IP) |
+| Logging | Nginx connection logs plus Django application security events, 90-day retention |
+
+</details>
 
 ---
 
-## 🧪 Testing
+<a id="evaluation"></a>
+## 📊 Evaluation
 
-The project includes a **34-test automated test suite** built with Pytest-Django.
+The paper evaluates the platform as an engineering case study. Results are reported **within the tested scope**.
 
-```bash
-# Run all tests
-py -m pytest -v
+| | |
+|---|---|
+| 🧭 **Threat model** | STRIDE, with controls mapped to each category |
+| 🧪 **Manual testing** | 138 attack vectors from the OWASP Web Security Testing Guide; none succeeded |
+| 🤖 **Automated scans** | SonarQube (SAST), OWASP ZAP (DAST), OWASP Dependency-Check. Three Low-severity findings (CVSS v3.1 3.1–3.7) found and resolved; no vulnerable dependencies reported |
+| 🚦 **Load testing** | Locust, cross-checked with JMeter; methodology and results are in the paper |
+| ⚖️ **Comparison** | Against Node.js/Express and React implementations; see the paper |
 
-# Run tests for a specific app
-py -m pytest accounts/tests.py -v
-py -m pytest posts/tests.py -v
-py -m pytest social/tests.py -v
-py -m pytest messaging/tests.py -v
+### ⚡ Query optimisation
 
-# Run with coverage
-pip install pytest-cov
-py -m pytest --cov=. --cov-report=term-missing
+`select_related`, `prefetch_related`, aggregation and indexing:
+
+```
+News-feed latency (mean)
+  Before   ████████████████████  792 ms     31 queries
+  After    ███                   116 ms      3 queries      −85.4%
 ```
 
-### Test Coverage
+Indexing the username lookup cut its latency by **63.4%**.
 
-| App | Tests | Coverage |
-|---|---|---|
-| `accounts` | 8 | Registration, login, logout, profile, session |
-| `posts` | 8 | Feed, create, detail, edit, delete, ownership |
-| `social` | 10 | Likes, comments, follows, notifications, signals |
-| `messaging` | 8 | Inbox, conversation, send message, search |
-| **Total** | **34** | All core features and security controls |
+> [!IMPORTANT]
+> Automated scanners cannot prove the absence of vulnerabilities. These results apply to the tested components, tools and configurations. See the limitations section of the paper.
 
 ---
 
+<a id="testing"></a>
+## 🧪 Testing
+
+```bash
+py -m pytest -v                       # run everything
+py -m pytest accounts/tests.py -v     # one app at a time
+py -m pytest --cov=. --cov-report=term-missing   # with coverage (pip install pytest-cov)
+```
+
+| App | Covers |
+|---|---|
+| `accounts` | Registration, login, logout, profile, session handling |
+| `posts` | Feed, create, detail, edit, delete, ownership |
+| `social` | Likes, comments, follows, notifications, signals |
+| `messaging` | Inbox, conversation, send message, search |
+
+---
+
+<a id="paper"></a>
+## 📄 Paper
+
+> ### TheeSocial: Design and Evaluation of a Secure Full-Stack Social Media Web Application Using Django and Hybrid Client-Server Scripting
+> Accepted for oral presentation at **PACC2026 / IMITEC2026**, 26–27 November 2026, Muldersdrift, South Africa. Proceedings are to be submitted to IEEE Xplore.
+
+**Authors:** Olipelwe Daniel Msuthwana · Tumello Phage · Nelisiwe Gwinya · Kananelo Thuto Mokoena · Khulumani Sibanda · Ntima Mabanza
+
+<details>
+<summary><b>📋 Cite this work</b></summary>
+
+<br>
+
+```
+O. D. Msuthwana, T. Phage, N. Gwinya, K. T. Mokoena, K. Sibanda, and N. Mabanza,
+"TheeSocial: Design and Evaluation of a Secure Full-Stack Social Media Web
+Application Using Django and Hybrid Client-Server Scripting," accepted for
+presentation at PACC2026/IMITEC2026, Muldersdrift, South Africa, Nov. 2026.
+```
+
+</details>
+
+---
+
+<a id="team"></a>
 ## 👥 Team
 
-This project was built by a group of 4 students as part of SOD517C at CUT Free State.
-
----
+Built by a group of 4 students as part of SOD517C at CUT Free State, working on one Django app each (accounts, posts, social, messaging) with Git feature branches and pull-request reviews.
 
 ## 📄 License
 
 Distributed under the MIT License. See `LICENSE` for more information.
 
----
-
 ## 🙏 Acknowledgements
 
-- [Django Documentation](https://docs.djangoproject.com/)
-- [Bootstrap 5](https://getbootstrap.com/)
-- [Bootstrap Icons](https://icons.getbootstrap.com/)
-- [Pytest-Django](https://pytest-django.readthedocs.io/)
-- [OWASP Top Ten](https://owasp.org/www-project-top-ten/)
-- Central University of Technology, Free State
+[Django](https://docs.djangoproject.com/) · [Bootstrap 5](https://getbootstrap.com/) · [Bootstrap Icons](https://icons.getbootstrap.com/) · [Pytest-Django](https://pytest-django.readthedocs.io/) · [OWASP Top Ten](https://owasp.org/www-project-top-ten/) · [OWASP WSTG](https://owasp.org/www-project-web-security-testing-guide/) · OWASP ZAP · SonarQube · OWASP Dependency-Check · Locust · Apache JMeter · Central University of Technology, Free State
 
 ---
 
 <div align="center">
 
+**⭐ If you found this project interesting, consider starring the repo.**
+
+<sub>Made at CUT Free State · SOD517C Advanced Software Development V · 2026</sub>
 
 </div>
